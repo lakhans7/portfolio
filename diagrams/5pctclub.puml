@@ -1,0 +1,16 @@
+@startuml
+!theme plain
+left to right direction
+actor Learner
+rectangle "Scenario" as Scenario
+rectangle "Lesson" as Lesson
+rectangle "Practice" as Practice
+database "Progress" as Progress
+rectangle "Dashboard" as Dashboard
+Learner --> Scenario
+Scenario --> Lesson
+Lesson --> Practice
+Practice --> Progress
+Progress --> Dashboard
+Dashboard --> Scenario : next challenge
+@enduml

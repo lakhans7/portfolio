@@ -1,0 +1,16 @@
+@startuml
+!theme plain
+left to right direction
+actor Seller
+rectangle "Web Workspace" as Web
+cloud "CSV / Manual Input" as Input
+queue "Redis Jobs" as Redis
+rectangle "AI Draft Pipeline" as AI
+database "PostgreSQL" as DB
+Seller --> Web
+Input --> Redis : import
+Redis --> DB : normalize
+Web --> AI : safe context
+AI --> Web : draft only
+Web --> DB : audit
+@enduml

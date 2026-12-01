@@ -1,0 +1,28 @@
+@startuml
+title AI reply draft — the safety pipeline (internal/ai/pipeline.go)
+
+participant "Seller" as U
+participant "AI handler" as H
+participant "Pipeline" as P
+participant "AnthropicClient\n(or MockClient)" as L
+database "PostgreSQL" as DB
+
+U -> H : draft a reply to this buyer message
+activate H
+H -> P : run(buyerText, sellerPrefs)
+activate P
+P -> P : 1. intent detection
+P -> P : 2. requirement extraction
+P -> P : 3. risk scan\ncredentials · off-platform pay · injection markers
+P -> P : 4. policy check (min_project_usd, "never discount")
+P -> P : 5. build prompt\nsystem > policy > prefs > <buyer_message untrusted>
+P -> L : 6. completion (output-token cap, per-user rate/usage limit)
+L --> P : draft
+P -> P : 7. validate draft\nno invented deadline · no discount % · no leaked injection
+P --> H : draft + risk_flags
+deactivate P
+H -> DB : store draft status = pending_review\n+ audit_logs entry
+H --> U : draft shown with risk flags
+deactivate H
+note over U : 8. human approval — seller pastes it into\nFiverr's own inbox, then POSTs "mark as sent"
+@enduml

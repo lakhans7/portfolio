@@ -1,0 +1,35 @@
+@startuml
+title 5pctclub — modular monolith (Next.js App Router)
+
+actor Learner
+actor "Admin\n(4 RBAC roles)" as Admin
+
+rectangle "Next.js routes\npages + /api/v1/* handlers (thin)" as Routes
+
+package "src/lib/ (business logic)" {
+  rectangle "learning/dashboard.ts\nserver-side compose, per-section degrade" as Dash
+  rectangle "ai/ gateway\npolicy -> context -> provider stream -> usage log" as Gate
+  rectangle "ai/ provider\nAIProvider iface · EchoProvider (dev)" as Prov
+  rectangle "admin/\nRBAC matrix · per-request guard\nwithAudit() transactional" as Adm
+  rectangle "skill.ts\npure tone / greeting derivation" as Skill
+}
+
+database "PostgreSQL\nProgress · scores · subscriptions · audit" as PG
+rectangle "Prisma 6.x\nschema = source of truth" as Prisma
+rectangle "prisma/content/\ntyped curriculum manifest\n78 lessons · 16 challenges" as Content
+cloud "Vendor LLM\n(Phase 4 extension point)" as LLM
+
+Learner --> Routes
+Admin --> Routes
+Routes --> Dash
+Routes --> Gate
+Routes --> Adm
+Gate --> Prov
+Dash --> Prisma
+Gate --> Prisma
+Adm --> Prisma
+Skill --> Dash
+Prisma --> PG
+Content ..> PG : seed (idempotent)
+Prov ..> LLM : swap-in later
+@enduml

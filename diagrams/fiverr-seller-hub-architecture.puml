@@ -1,0 +1,40 @@
+@startuml
+title Fiverr Seller Hub — layers (no live Fiverr connection exists)
+
+actor Seller
+rectangle "Frontend\nweb/ static HTML/CSS/JS" as Web
+rectangle "API (Fiber)\nauth · rate-limit · CORS · audit" as API
+
+package "internal/" {
+  rectangle "Auth layer\nbcrypt · JWT · refresh · Google OAuth" as Auth
+  rectangle "Marketplace layer\nMarketplaceProvider interface" as MP
+  rectangle "fiverr.Provider\nImportCSV / ImportManual + Normalizer" as FP
+  rectangle "AI layer\nLLMClient · safety pipeline" as AI
+  rectangle "Analytics layer\nSQL aggregation, source-labelled" as An
+  rectangle "Notification layer\nInApp + Email (noop w/o SMTP)" as Notif
+}
+
+database "PostgreSQL\npgx · plain SQL migrations" as PG
+queue "Redis + asynq" as Redis
+rectangle "Worker\nprocess_import · send_email\nrefresh_analytics" as Worker
+cloud "Anthropic Messages API\n(MockClient w/o key)" as Anthropic
+
+Seller --> Web
+Web --> API : fetch -> JSON
+API --> Auth
+API --> MP
+MP --> FP
+API --> AI
+API --> An
+API --> Notif
+Auth --> PG
+FP --> PG
+AI --> PG
+An --> PG
+Notif --> PG
+API --> Redis : enqueue
+Redis --> Worker : dequeue
+Worker --> PG
+AI --> Anthropic : HTTPS (no unofficial SDK)
+FP ..> "Fiverr API" : ErrNotSupportedByProvider
+@enduml

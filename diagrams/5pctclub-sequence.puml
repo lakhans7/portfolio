@@ -1,0 +1,25 @@
+@startuml
+title AI Mentor message — gateway stages (src/lib/ai/gateway.ts)
+
+participant "Learner" as U
+participant "POST /api/v1/mentor/messages" as R
+participant "Gateway" as G
+participant "Context assembly" as C
+database "PostgreSQL" as DB
+participant "AIProvider\n(EchoProvider dev)" as P
+
+U -> R : message (SSE stream requested)
+activate R
+R -> G : send(userId, text)
+activate G
+G -> G : policy — hourly rate limit\n(20 free / 200 pro), 10k input-token cap
+G -> C : assemble context
+C -> DB : weak skills · recent lessons ·\nfailed challenges · profile
+C --> G : system prompt (hint-first pedagogy)
+G -> P : stream(prompt)
+P --> R : token deltas (SSE)
+R --> U : streamed answer
+G -> DB : AiMessage tokenCount / provider / model\n+ ai.completion log line
+deactivate G
+deactivate R
+@enduml

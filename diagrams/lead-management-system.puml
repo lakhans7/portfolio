@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+left to right direction
+actor Source
+rectangle "Go Ingestion API" as API
+database "PostgreSQL" as PG
+queue "Kafka" as K
+rectangle "Fast Consumers" as Fast
+rectangle "Slow Consumers" as Slow
+database "MongoDB" as Mongo
+database "TimescaleDB" as TS
+Source --> API
+API --> PG : inbox + outbox
+PG --> K : publish
+K --> Fast : routing
+K --> Slow : enrichment
+API --> Mongo : raw payload
+K --> TS : measurements
+@enduml

@@ -1,0 +1,35 @@
+@startuml
+title Stepper — layers (React Native, offline-first, on-device)
+
+cloud "Apple Health\nHKStatisticsQuery" as HK
+cloud "Health Connect\naggregateGroupByPeriod" as HC
+
+rectangle "HealthProvider interface\nHealthKitProvider / HealthConnectProvider" as HP
+rectangle "Sync orchestrator\nresolves local day ONCE at sync time" as Sync
+
+package "src/domain/ (pure, 83 tests)" {
+  rectangle "dates.ts\nlocal-calendar-day layer" as Dates
+  rectangle "dedup.ts\nplatform aggregation, not raw sums" as Dedup
+  rectangle "calculations.ts\ndaily/weekly/monthly/yearly, streaks, MoM" as Calc
+  rectangle "insights.ts\nplain-language, deterministic" as Ins
+}
+
+database "SQLite\nactivity · goals · settings" as DB
+rectangle "hooks/\nscreens read stats only through these" as Hooks
+rectangle "20 screens\nHome ring · Stats · Insights · Streak" as Screens
+rectangle "Native widgets\niOS WidgetKit · Android RemoteViews" as Widgets
+
+HK --> HP
+HC --> HP
+HP --> Sync
+Sync --> Dates
+Sync --> Dedup
+Sync --> DB
+DB --> Calc
+Dates --> Calc
+Calc --> Ins
+Calc --> Hooks
+Ins --> Hooks
+Hooks --> Screens
+DB --> Widgets
+@enduml

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 494" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#9a9a9a"/>
+    </marker>
+  </defs>
+  <style>
+    .box{fill:#fff;stroke:#e0e0e0;stroke-width:1}
+    .n{fill:#242424;font-size:13.5px;font-weight:600;letter-spacing:.01em}
+    .d{fill:#6b6b6b;font-size:12px}
+    .edge{stroke:#9a9a9a;stroke-width:1.4;fill:none}
+  </style>
+
+  <g>
+    <rect x="1" y="2" width="758" height="78" rx="7" class="box"/>
+    <text x="24" y="26" class="n">01  Ingestion — Go API</text>
+    <text x="24" y="44" class="d">Validate the envelope · authenticate the source · compute an idempotency key</text><text x="24" y="61" class="d">Return 202 Accepted with an event_id — no slow work on this path</text>
+  </g>
+<path d="M380 80 L380 104" class="edge" marker-end="url(#ah)"/>
+
+  <g>
+    <rect x="1" y="104" width="758" height="78" rx="7" class="box"/>
+    <text x="24" y="128" class="n">02  Durable acceptance — PostgreSQL (business truth)</text>
+    <text x="24" y="146" class="d">inbox_event + raw-payload reference + outbox_event committed in one transaction</text><text x="24" y="163" class="d">MongoDB holds the untouched provider payload alongside it</text>
+  </g>
+<path d="M380 182 L380 206" class="edge" marker-end="url(#ah)"/>
+
+  <g>
+    <rect x="1" y="206" width="758" height="78" rx="7" class="box"/>
+    <text x="24" y="230" class="n">03  Event log — Kafka</text>
+    <text x="24" y="248" class="d">Transactional outbox publisher drains committed rows → lead.received / normalized / assigned / scored</text><text x="24" y="265" class="d">At-least-once; per-partition order keyed by lead_id</text>
+  </g>
+<path d="M380 284 L380 308" class="edge" marker-end="url(#ah)"/>
+
+  <g>
+    <rect x="1" y="308" width="758" height="78" rx="7" class="box"/>
+    <text x="24" y="332" class="n">04  Consumers — separate groups</text>
+    <text x="24" y="350" class="d">Fast: routing, SLA timers, notifications (bounded work)</text><text x="24" y="367" class="d">Slow: enrichment, scoring, exports — worker pools, rate limits, retry topics, DLQ</text>
+  </g>
+<path d="M380 386 L380 410" class="edge" marker-end="url(#ah)"/>
+
+  <g>
+    <rect x="1" y="410" width="758" height="78" rx="7" class="box"/>
+    <text x="24" y="434" class="n">05  Read &amp; analytics</text>
+    <text x="24" y="452" class="d">Analytics consumer → TimescaleDB (lag, latency, throughput, funnel)</text><text x="24" y="469" class="d">Go query API → Next.js operator UI, showing per-lead processing state</text>
+  </g>
+</svg>

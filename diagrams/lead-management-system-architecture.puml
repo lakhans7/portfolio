@@ -1,0 +1,33 @@
+@startuml
+title Lead Management System — component flow
+
+actor "Lead sources\n+ simulator" as Sources
+rectangle "Go ingestion API" as API
+queue "Kafka topics" as Kafka
+rectangle "Normalizer\n+ deduplicator" as Norm
+database "PostgreSQL\n(business truth)" as PG
+database "MongoDB\n(raw payloads)" as Mongo
+rectangle "Transactional\noutbox publisher" as Outbox
+rectangle "Fast consumers\nrouting, notifications" as Fast
+rectangle "Slow consumers\nenrichment, scoring, export" as Slow
+rectangle "Analytics consumer" as An
+database "TimescaleDB\n(measurements)" as TS
+rectangle "Go query API" as Query
+rectangle "Next.js operator UI" as UI
+
+Sources --> API : authenticated\nlead event
+API --> PG : inbox + raw ref + outbox\n(one transaction)
+API --> Mongo : raw payload
+API --> Kafka : lead.received.v1
+Kafka --> Norm
+Norm --> PG : upsert contact / lead\n(idempotent)
+PG --> Outbox
+Outbox --> Kafka : lead.normalized.v1
+Kafka --> Fast
+Kafka --> Slow
+Kafka --> An
+An --> TS
+Query --> PG
+Query --> TS
+UI --> Query
+@enduml

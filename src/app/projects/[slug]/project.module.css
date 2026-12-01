@@ -1,0 +1,377 @@
+.page {
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+/* ---- nav ---- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.navInner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.navInner a:hover {
+  color: var(--text);
+}
+
+.back {
+  color: var(--text);
+}
+
+/* ---- article column ---- */
+.article {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.header {
+  padding: 76px 0 32px;
+}
+
+.cat {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.header h1 {
+  margin-top: 18px;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+.deck {
+  margin-top: 20px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.byline {
+  margin-top: 28px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.byline strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---- status callout ---- */
+.status {
+  margin: 28px 0 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text);
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+.statusLabel {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ---- body prose ---- */
+.body h2 {
+  margin: 52px 0 14px;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.body p {
+  margin-top: 16px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 20px;
+  line-height: 1.7;
+  color: var(--text-body);
+}
+
+.body ul {
+  margin-top: 18px;
+  list-style: none;
+}
+
+.body li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.body li:first-child {
+  border-top: 1px solid var(--border);
+}
+
+/* ---- decisions ---- */
+.decisions {
+  margin-top: 20px;
+}
+
+.decisions > div {
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+
+.decisions > div:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.decisions dt {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.decisions dd {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-soft);
+}
+
+/* ---- wide breakout (diagrams, tables, code, screenshots) ---- */
+.wide {
+  max-width: 960px;
+  margin: 28px auto;
+  width: calc(100vw - 48px);
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.wide figcaption {
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+/* ---- tables (tradeoffs + failure modes) ---- */
+.tradeoffs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.tradeoffs th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.tradeoffs td {
+  padding: 14px 16px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.55;
+  color: var(--text-body);
+}
+
+.tradeoffs tr:last-child td {
+  border-bottom: 0;
+}
+
+.tradeoffs td:first-child {
+  font-weight: 600;
+  color: var(--text);
+  width: 30%;
+}
+
+.tradeoffs td:nth-child(2) {
+  width: 96px;
+  white-space: nowrap;
+}
+
+.verdict {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.vChose {
+  background: #e7f2e7;
+  color: #1f6b32;
+}
+
+.vRejected {
+  background: #f3f3f3;
+  color: #6b6b6b;
+}
+
+.vDeferred {
+  background: #fdf1e3;
+  color: #9a6317;
+}
+
+/* ---- diagrams ---- */
+.diagramBox {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  overflow-x: auto;
+}
+
+.diagramImg {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* ---- code ---- */
+.codeTitle {
+  margin-bottom: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.code {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.code :global(pre.shiki) {
+  margin: 0;
+  max-width: 100%;
+  padding: 18px 20px;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.65;
+  background: var(--surface) !important;
+}
+
+.code :global(pre.shiki code) {
+  font-family: var(--font-mono);
+  display: block;
+}
+
+/* ---- screenshots ---- */
+.shots {
+  display: block;
+}
+
+.shotBox {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.shotImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- footer ---- */
+.footerNav {
+  max-width: 720px;
+  margin: 72px auto 0;
+  padding: 26px 24px 80px;
+  border-top: 1px solid var(--border-strong);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--text-soft);
+}
+
+.footerNav a:hover {
+  color: var(--text);
+}
+
+@media (max-width: 1040px) {
+  .wide {
+    width: 100%;
+    max-width: 100%;
+    margin: 28px 0;
+    transform: none;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .navInner > span {
+    display: none;
+  }
+  .header {
+    padding: 48px 0 28px;
+  }
+  .deck {
+    font-size: 19px;
+  }
+  .body p {
+    font-size: 18px;
+  }
+  .body li {
+    font-size: 16px;
+  }
+  .tradeoffs {
+    font-size: 13px;
+  }
+  .tradeoffs td:first-child,
+  .tradeoffs td:nth-child(2) {
+    width: auto;
+  }
+  .diagramBox {
+    padding: 14px;
+  }
+  .code :global(pre.shiki),
+  .code :global(pre.shiki code) {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}

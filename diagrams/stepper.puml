@@ -1,0 +1,15 @@
+@startuml
+!theme plain
+left to right direction
+cloud "Apple Health" as Apple
+cloud "Health Connect" as Android
+rectangle "Sync Orchestrator" as Sync
+rectangle "Pure Domain Logic" as Domain
+database "SQLite" as DB
+rectangle "Widgets" as Widgets
+Apple --> Sync
+Android --> Sync
+Sync --> Domain : local day + dedupe
+Domain --> DB
+DB --> Widgets
+@enduml

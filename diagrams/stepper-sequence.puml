@@ -1,0 +1,27 @@
+@startuml
+title Health sync — why the local day is frozen at write time
+
+participant "Screen" as V
+participant "Sync orchestrator" as S
+participant "HealthProvider" as H
+participant "dates.ts" as D
+database "SQLite" as DB
+participant "calculations.ts" as C
+
+V -> S : sync()
+activate S
+S -> H : aggregate steps / distance / energy\n(platform query, deduped by the OS)
+H --> S : totals per instant range
+S -> D : resolveLocalDay(instant, deviceTZ now)
+D --> S : "2026-09-09"
+S -> DB : upsert activity row keyed by (YYYY-MM-DD)
+deactivate S
+
+note over DB : user flies to another timezone
+
+V -> C : getWeeklyTotals()
+activate C
+C -> DB : read rows by stored day string
+C --> V : totals unchanged\n(day boundaries never recomputed from UTC)
+deactivate C
+@enduml

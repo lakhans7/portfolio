@@ -1,0 +1,36 @@
+@startuml
+title Accept a lead, survive a Kafka outage, stay replay-safe
+
+participant "Source" as S
+participant "Ingestion API" as I
+database "PostgreSQL" as P
+participant "Outbox publisher" as O
+queue "Kafka" as K
+participant "Normalizer" as N
+
+S -> I : POST /v1/ingestion/leads\nIdempotency-Key
+activate I
+I -> P : BEGIN\ninbox_event + raw ref + outbox_event\nCOMMIT
+I --> S : 202 Accepted { event_id }
+deactivate I
+
+note over O, K : Kafka is down 12:00:01 – 12:03:00
+O -> P : scan unpublished outbox rows
+O -x K : publish (fails, row stays unpublished)
+note over I : API keeps accepting only while\noutbox age < limit, else 503
+
+K -> O : recovered
+O -> K : publish same event_id
+O -> P : mark row published
+
+K -> N : lead.received.v1 (maybe redelivered)
+activate N
+N -> P : INSERT event_id INTO inbox (unique)
+alt already processed
+  N -> K : commit offset (no-op)
+else first time
+  N -> P : upsert contact + lead, write outbox
+  N -> K : commit offset after COMMIT
+end
+deactivate N
+@enduml
