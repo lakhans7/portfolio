@@ -1,15 +1,21 @@
 :root {
-  --bg: #ffffff;
-  --surface: #fafafa;
-  --text: #242424;
-  --text-body: #333333;
-  --text-soft: #6b6b6b;
-  --text-faint: #8c8c8c;
-  --border: #e6e6e6;
-  --border-strong: #242424;
+  color-scheme: dark;
+  --bg: #05060a;
+  --surface: #0b0f1a;
+  --surface-2: #0f1524;
+  --text: #f1f5f9;
+  --text-body: #cbd5e1;
+  --text-soft: #94a3b8;
+  --text-faint: #64748b;
+  --border: rgba(96, 165, 250, 0.16);
+  --border-strong: #60a5fa;
+  --neon: #3b82f6;
+  --neon-soft: #60a5fa;
+  --neon-cyan: #22d3ee;
+  --neon-violet: #8b5cf6;
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-space);
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -41,7 +47,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-family: var(--font-space), var(--font-sans);
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.014em;
@@ -63,12 +69,12 @@ button {
 }
 
 ::selection {
-  background: var(--text);
+  background: var(--neon);
   color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--neon-soft);
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -83,4 +89,8 @@ button {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+.glow-text {
+  text-shadow: 0 0 18px rgba(59, 130, 246, 0.55), 0 0 42px rgba(59, 130, 246, 0.25);
 }

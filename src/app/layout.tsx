@@ -1,29 +1,28 @@
 import type { Metadata } from "next";
-import { Source_Serif_4 } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const serif = Source_Serif_4({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-space" });
+
+const title = "Lakhan Singh — Full-stack, backend & mobile engineer";
+const description =
+  "Full-stack apps, Android and iOS apps, custom web services, e-commerce and learning platforms — with live demos, source code and case studies.";
 
 export const metadata: Metadata = {
-  title: "Lakhan Singh — Systems, products, and the decisions behind them",
-  description:
-    "A portfolio of AI products, distributed systems, native apps, and learning tools, with long-form case studies of the decisions behind each build.",
+  title,
+  description,
   authors: [{ name: "Lakhan Singh" }],
-  openGraph: {
-    title: "Lakhan Singh — Systems, products, and the decisions behind them",
-    description:
-      "A portfolio of AI products, distributed systems, native apps, and learning tools, with long-form case studies of the decisions behind each build.",
-    type: "website",
-  },
+  openGraph: { title, description, type: "website" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={serif.variable}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${space.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

@@ -11,9 +11,9 @@ export async function highlight(source: string, lang: string): Promise<string> {
   try {
     return await codeToHtml(source, {
       lang: LANG_ALIAS[lang] ?? lang,
-      theme: "github-light",
+      theme: "github-dark-default",
     });
   } catch {
-    return await codeToHtml(source, { lang: "plaintext", theme: "github-light" });
+    return await codeToHtml(source, { lang: "plaintext", theme: "github-dark-default" });
   }
 }
